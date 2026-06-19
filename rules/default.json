@@ -1,0 +1,29 @@
+{
+  "profile_name": "Default Profile",
+  "version": 1,
+  "rules": [
+    {
+      "name": "Example — click Speed Boost on Wave 5+",
+      "conditions": [
+        { "screen_number_gte": { "label": "Wave", "value": 5 } },
+        { "screen_contains": "Speed Boost" }
+      ],
+      "action": {
+        "click_text": "Speed Boost",
+        "delay_ms": 300
+      },
+      "cooldown_seconds": 10
+    },
+    {
+      "name": "Example — fallback click Damage Up",
+      "conditions": [
+        { "screen_contains": "Damage Up" }
+      ],
+      "action": {
+        "click_text": "Damage Up",
+        "delay_ms": 0
+      },
+      "cooldown_seconds": 5
+    }
+  ]
+}

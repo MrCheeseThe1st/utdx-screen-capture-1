@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "active_profile": "default",
+  "hotkey_pause_resume": "\\",
+  "ocr_scale": 2,
+  "ocr_threshold": 128,
+  "ocr_confidence_threshold": 60.0,
+  "tesseract_psm": 6,
+  "tesseract_oem": 3,
+  "click_delay_ms": 500,
+  "min_click_interval_ms": 500,
+  "watchdog_timeout_seconds": 10,
+  "adaptive_poll_fast_ms": 100,
+  "adaptive_poll_slow_ms": 2000,
+  "adaptive_idle_threshold_seconds": 30,
+  "log_level": "info",
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+}
