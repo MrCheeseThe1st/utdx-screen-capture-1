@@ -77,18 +77,19 @@ class SystemTray:
         profiles = self._config.list_profiles()
         active = self._config.get_settings().get('active_profile', '')
 
+        def _make_switch(fn):
+            def _switch(icon, item):
+                try:
+                    self._config.switch_profile(fn)
+                except Exception as e:
+                    logger.error(f"Failed to switch profile to '{fn}': {e}")
+            return _switch
+
         profile_items = []
         for p in profiles:
             fname = p['filename']
             display = ('✓ ' if fname == active else '  ') + p['display_name']
-
-            def _switch(icon, item, _fn=fname):
-                try:
-                    self._config.switch_profile(_fn)
-                except Exception as e:
-                    logger.error(f"Failed to switch profile to '{_fn}': {e}")
-
-            profile_items.append(Item(display, _switch))
+            profile_items.append(Item(display, _make_switch(fname)))
 
         profile_items += [
             Menu.SEPARATOR,
